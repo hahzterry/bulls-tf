@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bulls Play</title>
+<title>CALLD | You called it.</title>
+<meta name="theme-color" content="#090d14">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -126,20 +127,35 @@ a{color:var(--pick)}
 @media (max-width:620px){.summary .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
 code{font-family:var(--mono);font-size:.92em}
+
+/* CALLD presentation layer: original game logic retained. */
+:root{--bg:#090d14;--bg2:#101720;--panel:#151c28;--panel-solid:#202a38;--line:#344153;--ink:#f5f7fa;--muted:#a7b5c7;--pick:#b6ff38;--up:#b6ff38;--down:#ff7777;--gold:#f0c35a}
+body{background:radial-gradient(ellipse at top,#263a20 0%,transparent 38%),var(--bg)}
+.wrap{max-width:1100px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+header{align-items:center;gap:18px}.brand h1{color:var(--pick);font-style:italic;letter-spacing:-.075em;font-size:clamp(44px,9vw,76px)}
+.brand p{font-size:15px}.brand .tagline{color:var(--ink);font-weight:700;font-size:20px;margin-top:4px}
+.modes{border-radius:16px;flex-wrap:wrap}.modes button{min-height:44px}.modes button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pick);color:#101609;border-color:var(--pick)}
+.card,.tile{border-radius:20px;box-shadow:0 8px 24px #0002}.card{padding:22px}.card.ticket{border-color:#627d35}.card h2{font-weight:800;font-size:24px}.btn,.chip,select{min-height:44px}.btn{border-radius:13px}.btn.go{background:var(--pick);color:#101609;font-weight:800}.btn.draw{background:#e8c76c;color:#171207}.predict input{background:#090d14;border-color:#627d35;font-size:clamp(24px,7vw,36px)}.pct button{background:var(--panel-solid)}.msg,.crowd div{background:#101720}.check input{width:20px;height:20px;accent-color:var(--pick)}
+.callnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#151c28;border:1px solid var(--line);border-radius:20px 20px 0 0;z-index:50}.callnav button{background:transparent;color:var(--muted);border:0;border-radius:12px;min-height:54px;font-weight:700;font-size:12px;cursor:pointer}.callnav button span{display:block;font-size:20px}.callnav button[aria-current=true]{background:#293a21;color:var(--pick)}
+.callhero{margin:18px 0 0;padding:20px;border:1px solid #49632c;border-radius:20px;background:linear-gradient(135deg,#293d20,#151c28)}.callhero strong{display:block;font:800 clamp(24px,5vw,36px)/1.15 var(--display);letter-spacing:-.04em}.callhero p{margin:8px 0 0;color:var(--muted)}.callhero small{color:var(--pick);font-weight:800;letter-spacing:.08em}
+@media(max-width:600px){.wrap{padding-top:16px}.brand{width:100%}.modes{width:100%}.modes button{flex:1;padding:8px}.card{padding:16px}.tiles{gap:8px}.tile{padding:12px}.tile .v{font-size:18px}.grid{gap:12px}.bar{gap:8px}.bar label{flex-wrap:wrap}.bar select,input[type=text]{font-size:16px}.row .btn{flex:1 1 130px}.drawhead{display:flex;flex-wrap:wrap}.predict input{min-width:0}.tablewrap{overscroll-behavior-x:contain}.tabs{gap:5px}.chip{padding:8px}.setup input{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="brand">
-    <h1>BULLS<small>TF</small></h1>
+    <h1>CALLD.</h1>
+    <p class="tagline">You called it.</p>
     <p>Predict where ETH will be at the draw, to the cent. The nearest tenth of the field wins, a season of draws, and prizes that rise to the last one.</p>
   </div>
   <div class="modes" role="group" aria-label="Mode">
-    <button type="button" id="modePractice" aria-pressed="true">Practice season</button>
-    <button type="button" id="modeWallet" aria-pressed="false">Play on Base Sepolia</button>
+    <button type="button" id="modePractice" aria-pressed="true">Free practice</button>
+    <button type="button" id="modeWallet" aria-pressed="false">Testnet play</button>
   </div>
 </header>
+<div class="callhero"><small>PRICE PREDICTION CHALLENGE</small><strong>Think you can call it?</strong><p>Pick the exact price and see how close you get. Practice uses simulated prices, players and money.</p></div>
 
 <!-- ───────────────────────── PRACTICE ───────────────────────── -->
 <section id="practice">
@@ -299,7 +315,7 @@ code{font-family:var(--mono);font-size:.92em}
   </div>
 </section>
 
-<footer>BullsTF, a DYBL Foundation game. Test networks only. Not deployed on mainnet, not audited.</footer>
+<footer>CALLD interface · Powered by BullsTF, a DYBL Foundation game. Test networks only. Not deployed on mainnet, not audited.</footer>
 </div>
 
 <script>
@@ -1478,6 +1494,24 @@ setMode(load("bulls.mode") === "wallet" ? "wallet" : "practice");
     const acc = await window.ethereum.request({ method: "eth_accounts" });
     if(acc && acc.length) connect();
   }catch(_){}
+})();
+</script>
+<nav class="callnav" aria-label="Game navigation">
+<button type="button" data-jump="play" aria-current="true"><span>🎮</span>Play</button>
+<button type="button" data-jump="season"><span>📈</span>Season</button>
+<button type="button" data-jump="rank"><span>🏆</span>Rankings</button>
+<button type="button" data-jump="tickets"><span>🎟</span>Tickets</button>
+</nav>
+<script>
+(() => {
+ const targets={play:['pGuess','wGuess'],season:['pChart','wDraws'],rank:['pBoard','wBoard'],tickets:['pHistory','wMine']};
+ const buttons=document.querySelectorAll('[data-jump]');
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+ const wallet=!document.getElementById('wallet').hidden;
+ const el=document.getElementById(targets[b.dataset.jump][wallet?1:0]);
+ if(el){(el.closest('.card')||el).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ buttons.forEach(x=>x.setAttribute('aria-current',String(x===b)));
+ }));
 })();
 </script>
 </body>
