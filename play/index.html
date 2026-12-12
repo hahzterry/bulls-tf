@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CALLD | You called it.</title>
+<title>FuturETH.fun | Predict the future of ETH.</title>
 <meta name="theme-color" content="#090d14">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,7 @@ a{color:var(--pick)}
 footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
 code{font-family:var(--mono);font-size:.92em}
 
-/* CALLD presentation layer: original game logic retained. */
+/* FuturETH.fun presentation layer: original game logic retained. */
 :root{--bg:#090d14;--bg2:#101720;--panel:#151c28;--panel-solid:#202a38;--line:#344153;--ink:#f5f7fa;--muted:#a7b5c7;--pick:#b6ff38;--up:#b6ff38;--down:#ff7777;--gold:#f0c35a}
 body{background:radial-gradient(ellipse at top,#263a20 0%,transparent 38%),var(--bg)}
 .wrap{max-width:1100px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
@@ -140,14 +140,16 @@ header{align-items:center;gap:18px}.brand h1{color:var(--pick);font-style:italic
 .callhero{margin:18px 0 0;padding:20px;border:1px solid #49632c;border-radius:20px;background:linear-gradient(135deg,#293d20,#151c28)}.callhero strong{display:block;font:800 clamp(24px,5vw,36px)/1.15 var(--display);letter-spacing:-.04em}.callhero p{margin:8px 0 0;color:var(--muted)}.callhero small{color:var(--pick);font-weight:800;letter-spacing:.08em}
 @media(max-width:600px){.wrap{padding-top:16px}.brand{width:100%}.modes{width:100%}.modes button{flex:1;padding:8px}.card{padding:16px}.tiles{gap:8px}.tile{padding:12px}.tile .v{font-size:18px}.grid{gap:12px}.bar{gap:8px}.bar label{flex-wrap:wrap}.bar select,input[type=text]{font-size:16px}.row .btn{flex:1 1 130px}.drawhead{display:flex;flex-wrap:wrap}.predict input{min-width:0}.tablewrap{overscroll-behavior-x:contain}.tabs{gap:5px}.chip{padding:8px}.setup input{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+#howToPlay summary{cursor:pointer;font-weight:800;color:var(--pick);padding:8px 0}#howToPlay li{margin:10px 0;line-height:1.6}#howToPlay a{color:var(--pick)}.brand h1{font-size:clamp(32px,7vw,68px);overflow-wrap:anywhere}.callnav{grid-template-columns:repeat(7,minmax(0,1fr));width:min(100%,850px);box-sizing:border-box}.callnav button{font-size:11px;min-width:0;padding:4px 1px}.callnav button:focus-visible,#howToPlay summary:focus-visible{outline:2px solid var(--pick);outline-offset:2px}@media(max-width:480px){.callnav{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="brand">
-    <h1>CALLD.</h1>
-    <p class="tagline">You called it.</p>
+    <h1>FuturETH.fun</h1>
+    <p class="tagline">Predict the future of ETH.</p>
     <p>Predict where ETH will be at the draw, to the cent. The nearest tenth of the field wins, a season of draws, and prizes that rise to the last one.</p>
   </div>
   <div class="modes" role="group" aria-label="Mode">
@@ -155,8 +157,9 @@ header{align-items:center;gap:18px}.brand h1{color:var(--pick);font-style:italic
     <button type="button" id="modeWallet" aria-pressed="false">Testnet play</button>
   </div>
 </header>
-<div class="callhero"><small>PRICE PREDICTION CHALLENGE</small><strong>Think you can call it?</strong><p>Pick the exact price and see how close you get. Practice uses simulated prices, players and money.</p></div>
+<div class="callhero"><small>PRICE PREDICTION CHALLENGE</small><strong>How close can you get?</strong><p>Pick the exact price and see how close you get. Practice uses simulated prices, players and money.</p></div>
 
+<details class="card section" id="howToPlay"><summary>How to play — start here</summary><ol><li>Choose Free practice to learn without a wallet or real money.</li><li>Enter your predicted ETH price in dollars and cents.</li><li>Buy a simulated ticket and run the draw using the draw controls.</li><li>Check your results, rankings and tickets. The closest predictions win according to the game rules.</li><li>For testnet play, connect a compatible wallet on Base Sepolia and enter the deployed game contract and required test token address. Use test assets only.</li><li>Check the displayed deadline before submitting or changing a prediction. Eligible free tickets and winnings are shown in the game.</li></ol><p>Practice prices and prizes are simulated. Testnet assets have no intended monetary value. This interface is not audited or confirmed on mainnet.</p><a href="https://t.me/futurethfun" target="_blank" rel="noopener noreferrer">Join the FuturETH.fun community</a></details>
 <!-- ───────────────────────── PRACTICE ───────────────────────── -->
 <section id="practice">
   <div class="bar">
@@ -231,7 +234,7 @@ header{align-items:center;gap:18px}.brand h1{color:var(--pick);font-style:italic
     <p class="note" id="wBannerText" style="margin:0"></p>
   </div>
   <div class="setup">
-    <label for="wGame">BullsTF contract on Base Sepolia<input type="text" id="wGame" placeholder="0x... (the address the deploy printed)" spellcheck="false" autocomplete="off"></label>
+    <label for="wGame">FuturETH.fun game contract on Base Sepolia<input type="text" id="wGame" placeholder="0x... (the address the deploy printed)" spellcheck="false" autocomplete="off"></label>
     <label for="wUsdc">Test dollars the game takes<input type="text" id="wUsdc" value="" spellcheck="false" autocomplete="off"></label>
     <button class="btn go" type="button" id="wConnect">Connect wallet</button>
   </div>
@@ -315,7 +318,7 @@ header{align-items:center;gap:18px}.brand h1{color:var(--pick);font-style:italic
   </div>
 </section>
 
-<footer>CALLD interface. Test networks only. Not deployed on mainnet, not audited.</footer>
+<footer>FuturETH.fun interface. Test networks only. Not deployed on mainnet, not audited.</footer>
 </div>
 
 <script>
@@ -932,7 +935,7 @@ async function connect(){
   const addr = $("wGame").value.trim(), usdcAddr = $("wUsdc").value.trim();
   try{ await loadEthers(); }catch(e){ $("wStatus").textContent = "Couldn't load the wallet library, or the copy received did not match the one this page expects, so it was not run. Check your connection and try again."; return; }
   if(!window.ethereum){ $("wStatus").textContent = "No wallet found here. Open this page in a browser with MetaMask (save the file, or use a hosted copy). Practice works without one."; return; }
-  if(!ethers.isAddress(addr)){ $("wStatus").textContent = "Paste the BullsTF contract address first."; return; }
+  if(!ethers.isAddress(addr)){ $("wStatus").textContent = "Paste the game contract address first."; return; }
   if(!ethers.isAddress(usdcAddr)){ $("wStatus").textContent = "That USDC address doesn't look right."; return; }
   store("bulls.game", addr); store("bulls.usdc", usdcAddr);
   try{
@@ -1501,7 +1504,8 @@ setMode(load("bulls.mode") === "wallet" ? "wallet" : "practice");
 <button type="button" data-jump="season"><span>📈</span>Season</button>
 <button type="button" data-jump="rank"><span>🏆</span>Rankings</button>
 <button type="button" data-jump="tickets"><span>🎟</span>Tickets</button>
-in<button type="button" data-jump="https://t.me/calldpro"><span>💬</span>Telegram</button>
+<button type="button" data-jump="guide"><span>📖</span>Guide</button>
+<button type="button" data-jump="https://t.me/futurethfun"><span>💬</span>Telegram</button>
 <button type="button" data-jump="https://faucet.quicknode.com/base"><span>🪙</span>Faucet</button>
 </nav>
 <script>
@@ -1509,6 +1513,10 @@ in<button type="button" data-jump="https://t.me/calldpro"><span>💬</span>Teleg
  const targets={play:['pGuess','wGuess'],season:['pChart','wDraws'],rank:['pBoard','wBoard'],tickets:['pHistory','wMine']};
  const buttons=document.querySelectorAll('[data-jump]');
  buttons.forEach(b=>b.addEventListener('click',()=>{
+ const jump=b.dataset.jump;
+ if(jump==='https://t.me/futurethfun'||jump==='https://faucet.quicknode.com/base'){window.open(jump,'_blank','noopener,noreferrer');return;}
+ if(jump==='guide'){const guide=document.getElementById('howToPlay');guide.open=true;guide.scrollIntoView({block:'start'});return;}
+ if(!targets[jump])return;
  const wallet=!document.getElementById('wallet').hidden;
  const el=document.getElementById(targets[b.dataset.jump][wallet?1:0]);
  if(el){(el.closest('.card')||el).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
